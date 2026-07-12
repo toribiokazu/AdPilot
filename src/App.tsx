@@ -4,6 +4,7 @@ import Dashboard from "./pages/Dashboard";
 import Campaigns from "./pages/Campaigns";
 import CampaignNew from "./pages/CampaignNew";
 import CampaignDetail from "./pages/CampaignDetail";
+import ReportAnalyzer from "./pages/ReportAnalyzer";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="/campaigns" element={<Campaigns />} />
         <Route path="/campaigns/new" element={<CampaignNew />} />
         <Route path="/campaigns/:id" element={<CampaignDetail />} />
+        <Route path="/reports" element={<ReportAnalyzer />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

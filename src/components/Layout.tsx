@@ -6,6 +6,7 @@ const NAV = [
   { to: "/", label: "Dashboard" },
   { to: "/campaigns", label: "Campaigns" },
   { to: "/campaigns/new", label: "New campaign" },
+  { to: "/reports", label: "Analyze report" },
 ];
 
 export default function Layout() {

@@ -29,7 +29,7 @@ export default function TimeSeriesChart({ series, height = 260, valueFormat = fo
   const n = dates.length;
 
   const { yMax, ticks } = useMemo(() => {
-    const max = Math.max(1, ...series.flatMap((s) => s.points.map((p) => p.value)));
+    const max = Math.max(1e-9, ...series.flatMap((s) => s.points.map((p) => p.value)));
     const step = niceStep(max / 4);
     const top = Math.ceil(max / step) * step;
     const t: number[] = [];
@@ -149,7 +149,8 @@ export default function TimeSeriesChart({ series, height = 260, valueFormat = fo
 }
 
 function niceStep(rough: number): number {
-  const mag = Math.pow(10, Math.floor(Math.log10(Math.max(rough, 1))));
+  if (!Number.isFinite(rough) || rough <= 0) return 1;
+  const mag = Math.pow(10, Math.floor(Math.log10(rough)));
   const norm = rough / mag;
   const step = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10;
   return step * mag;
